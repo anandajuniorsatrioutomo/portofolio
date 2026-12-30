@@ -11,12 +11,15 @@
 </head>
 <body>
 
-    <!-- NAVBAR ATAS -->
+    <!-- HEADER / NAVIGASI ATAS -->
     <header class="topbar">
         <a href="#beranda" class="logo">Portofolio<span>.</span></a>
 
         <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
             <input type="text" id="searchInput" placeholder="Cari proyek atau sertifikat...">
         </div>
 
@@ -27,178 +30,64 @@
             <a href="#sertifikat">Sertifikat</a>
             <a href="#kontak">Kontak</a>
         </nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
     </header>
 
-    <!-- LAYOUT UTAMA (SIDEBAR + KONTEN) -->
+    <!-- LAYOUT UTAMA: SIDEBAR KIRI + KONTEN KANAN -->
     <div class="layout">
-        <!-- SIDEBAR KIRI -->
+        <!-- SIDEBAR PROFIL -->
         <aside class="sidebar">
             <div class="profile-card">
-                <div class="avatar-wrap">
-                    <img src="foto Profile.jpeg" alt="Foto Ananda Junior Satrio Utomo" class="avatar">
+                <div class="avatar-wrapper">
+                    <img src="foto Profile.jpeg" alt="Foto Profil Ananda" class="avatar">
                 </div>
                 <h2 class="profile-name">Ananda Junior Satrio Utomo</h2>
-                <p class="profile-role">Informatics Engineering Student<br>IoT &amp; Network Enthusiast</p>
+                <p class="profile-role">Informatics Engineering Student |<br>IoT &amp; Network Enthusiast</p>
+
+                <ul class="profile-links">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Tangerang, Banten</span>
+                    </li>
+                    <li>
+                        <a href="#" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span>Curriculum Vitae</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://linkedin.com" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/anandajuniorsatrioutomo" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:emailkamu@gmail.com">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>Email</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://instagram.com" target="_blank">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                </ul>
             </div>
-
-            <div class="sidebar-divider"></div>
-
-            <ul class="sidebar-links">
-                <li>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                    <span>Tangerang, Banten</span>
-                </li>
-                <li>
-                    <a href="#" target="_blank">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                        <span>Curriculum Vitae</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://linkedin.com" target="_blank">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                        <span>LinkedIn</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/anandajuniorsatrioutomo" target="_blank">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                        <span>GitHub</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="mailto:emailkamu@gmail.com">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        <span>Email</span>
-                    </a>
-                </li>
-            </ul>
         </aside>
 
-        <!-- KONTEN KANAN -->
+        <!-- KONTEN UTAMA -->
         <main class="content">
             <!-- BERANDA / HERO -->
             <section id="beranda" class="hero">
-                <h1>Membangun Infrastruktur Jaringan &amp; Sistem IoT yang Handal.</h1>
+                <h1>Merancang Jaringan Modern yang Aman &amp; Stabil.</h1>
                 <p>
-                    Selamat datang di portofolio saya. Saya mahasiswa Teknik Informatika (konsentrasi IoT &amp; Networking) yang berfokus pada perancangan infrastruktur jaringan, administrasi sistem Linux, dasar arsitektur cloud (AWS), serta pengembangan sistem terintegrasi.
-                </p>
-                <div class="btn-group">
-                    <a href="#proyek" class="btn btn-white">Lihat Arsip Proyek</a>
-                    <a href="#tentang" class="btn btn-dark">Tentang Saya</a>
-                </div>
-            </section>
-
-            <!-- PROYEK -->
-            <section id="proyek" class="section">
-                <div class="section-header">
-                    <h2>Highlight Proyek</h2>
-                    <span class="section-link" id="projectCount">3 Proyek</span>
-                </div>
-
-                <div class="cards-grid" id="projectGrid">
-                    <article class="card searchable">
-                        <div class="card-thumb">Preview Topologi</div>
-                        <div class="card-body">
-                            <span class="card-tag">Networking</span>
-                            <h3>Simulasi Topologi Jaringan Kampus</h3>
-                            <p>Perancangan VLAN, routing statis/dinamis, dan pengamanan dasar menggunakan Cisco Packet Tracer.</p>
-                            <a href="#" class="card-action">Lihat Detail &rarr;</a>
-                        </div>
-                    </article>
-
-                    <article class="card searchable">
-                        <div class="card-thumb">Preview Server</div>
-                        <div class="card-body">
-                            <span class="card-tag">Linux</span>
-                            <h3>Konfigurasi Server Linux Dasar</h3>
-                            <p>Setup SSH, firewall (UFW), dan web server lokal untuk kebutuhan praktikum administrasi sistem.</p>
-                            <a href="#" class="card-action">Lihat Detail &rarr;</a>
-                        </div>
-                    </article>
-
-                    <article class="card searchable">
-                        <div class="card-thumb">Preview Web</div>
-                        <div class="card-body">
-                            <span class="card-tag">HTML • CSS • JS</span>
-                            <h3>Website Portofolio Pribadi</h3>
-                            <p>Halaman portofolio responsif dengan layout sidebar &amp; fitur pencarian yang di-deploy di GitHub Pages.</p>
-                            <a href="#" class="card-action">Lihat Detail &rarr;</a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- TENTANG -->
-            <section id="tentang" class="section">
-                <div class="section-header">
-                    <h2>Tentang Saya</h2>
-                </div>
-                <div class="about-box">
-                    <p>
-                        Halo, saya <strong>Ananda Junior Satrio Utomo</strong>. Saya berusia 20 tahun dan memiliki hobi mencari tahu hal baru di dunia teknologi. Saat ini saya adalah mahasiswa Teknik Informatika di <strong>Institut Teknologi &amp; Bisnis Bina Sarana Global</strong> dengan fokus studi pada Internet of Things &amp; Networking.
-                    </p>
-                    <div class="stats-row">
-                        <div class="stat">
-                            <strong>1+</strong>
-                            <span>Tahun Belajar</span>
-                        </div>
-                        <div class="stat">
-                            <strong>3</strong>
-                            <span>Proyek &amp; Lab</span>
-                        </div>
-                        <div class="stat">
-                            <strong>2026</strong>
-                            <span>Aktif Kuliah</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SERTIFIKAT -->
-            <section id="sertifikat" class="section">
-                <div class="section-header">
-                    <h2>Sertifikat</h2>
-                    <span class="section-link">Pelatihan &amp; Lisensi</span>
-                </div>
-
-                <div class="cert-list">
-                    <div class="cert-item searchable">
-                        <div>
-                            <h3>Nama Sertifikat Pertama</h3>
-                            <p>Penerbit (misal: Cisco / Dicoding / AWS) &bull; 2026</p>
-                        </div>
-                        <a href="#" class="btn-small">Lihat Kredensial</a>
-                    </div>
-
-                    <div class="cert-item searchable">
-                        <div>
-                            <h3>Nama Sertifikat Kedua</h3>
-                            <p>Penerbit (misal: Coursera / BNSP) &bull; 2025</p>
-                        </div>
-                        <a href="#" class="btn-small">Lihat Kredensial</a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- KONTAK -->
-            <section id="kontak" class="section">
-                <div class="section-header">
-                    <h2>Kontak</h2>
-                </div>
-                <div class="contact-box">
-                    <h3>Tertarik bekerja sama atau berdiskusi?</h3>
-                    <p>Jangan ragu untuk menghubungi saya melalui email atau media sosial di sidebar kiri untuk peluang magang, proyek, maupun kolaborasi.</p>
-                    <a href="mailto:emailkamu@gmail.com" class="btn btn-white">Kirim Email Sekarang</a>
-                </div>
-            </section>
-
-            <footer>
-                <p>&copy; <span id="year">2026</span> Ananda Junior Satrio Utomo. Dibuat dengan GitHub Pages.</p>
-            </footer>
-        </main>
-    </div>
-
-    <script src="script.js"></script>
-</body>
-</html>
+                    Selamat datang di portofolio saya. Saya mahasiswa Teknik Informatika (konsentrasi IoT &amp; Networking)
