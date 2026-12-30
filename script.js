@@ -1,13 +1,10 @@
-// 1. Highlight menu navigasi aktif saat halaman di-scroll
 const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
+const navLinks = document.querySelectorAll('header nav a');
 
 window.addEventListener('scroll', () => {
     let current = '';
-
     sections.forEach(section => {
-        const sectionTop = section.offsetTop - 120;
-        if (window.scrollY >= sectionTop) {
+        if (window.scrollY >= section.offsetTop - 120) {
             current = section.getAttribute('id');
         }
     });
@@ -20,7 +17,6 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// 2. Update tahun copyright otomatis
 const yearEl = document.getElementById('year');
 if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
