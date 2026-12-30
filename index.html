@@ -9,390 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <style>
-        /* --- PENGATURAN WARNA & VARIABEL --- */
-        :root {
-            --bg-primary: #0f172a;      /* Latar belakang utama */
-            --bg-secondary: #1e293b;    /* Latar belakang kartu */
-            --text-primary: #f8fafc;    /* Teks utama */
-            --text-secondary: #94a3b8;  /* Teks deskripsi */
-            --accent: #38bdf8;          /* Warna aksen */
-            --accent-hover: #0284c7;
-            --border-color: #334155;
-        }
-
-        /* --- RESET & DASAR --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* --- NAVIGASI --- */
-        header {
-            position: sticky;
-            top: 0;
-            background-color: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            z-index: 100;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 70px;
-        }
-
-        .logo {
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--text-primary);
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* --- HERO SECTION (PERKENALAN AWAL) --- */
-        .hero {
-            padding: 100px 0 80px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .badge {
-            background-color: rgba(56, 189, 248, 0.1);
-            color: var(--accent);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            max-width: 750px;
-        }
-
-        .hero p {
-            color: var(--text-secondary);
-            font-size: 1.125rem;
-            max-width: 600px;
-            margin-bottom: 32px;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 16px;
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s;
-            cursor: pointer;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: #0f172a;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-            color: #ffffff;
-        }
-
-        .btn-secondary {
-            background-color: var(--bg-secondary);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent);
-        }
-
-        /* --- SECTION UMUM --- */
-        section {
-            padding: 80px 0;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .section-title {
-            font-size: 1.75rem;
-            margin-bottom: 12px;
-        }
-
-        .section-subtitle {
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-        }
-
-        /* --- TENTANG SAYA (PROFILE & FOTO) --- */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 48px;
-            align-items: center;
-        }
-
-        .about-photo-wrapper {
-            position: relative;
-            width: 280px;
-            height: 280px;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 2px solid var(--border-color);
-            background-color: var(--bg-secondary);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .about-photo {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .photo-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .about-text p {
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            font-size: 1.02rem;
-        }
-
-        .about-stats {
-            display: flex;
-            gap: 32px;
-            margin-top: 28px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .stat-item h4 {
-            font-size: 1.5rem;
-            color: var(--accent);
-            margin-bottom: 4px;
-        }
-
-        .stat-item span {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        /* --- PROYEK / KARYA --- */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .project-card {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-        }
-
-        .project-img {
-            width: 100%;
-            height: 180px;
-            background-color: #334155;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .project-content {
-            padding: 24px;
-        }
-
-        .project-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-
-        .tag {
-            font-size: 0.75rem;
-            background-color: var(--bg-primary);
-            color: var(--accent);
-            padding: 4px 10px;
-            border-radius: 4px;
-        }
-
-        .project-content h3 {
-            font-size: 1.2rem;
-            margin-bottom: 8px;
-        }
-
-        .project-content p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 20px;
-        }
-
-        .project-link {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--accent);
-        }
-
-        .project-link:hover {
-            text-decoration: underline;
-        }
-
-        /* --- KEAHLIAN (SKILLS) --- */
-        .skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .skill-item {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        /* --- KONTAK --- */
-        .contact-box {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 48px;
-            text-align: center;
-        }
-
-        .contact-box h2 {
-            font-size: 2rem;
-            margin-bottom: 16px;
-        }
-
-        .contact-box p {
-            color: var(--text-secondary);
-            max-width: 500px;
-            margin: 0 auto 28px;
-        }
-
-        .social-links {
-            margin-top: 24px;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        .social-links a:hover {
-            color: var(--accent);
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            padding: 32px 0;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--border-color);
-        }
-
-        /* --- RESPONSIF UNTUK HP --- */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            .nav-links {
-                display: none;
-            }
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 32px;
-                text-align: center;
-            }
-            .about-photo-wrapper {
-                margin: 0 auto;
-                width: 220px;
-                height: 220px;
-            }
-            .about-stats {
-                justify-content: center;
-            }
-            .contact-box {
-                padding: 32px 20px;
-            }
-        }
-    </style>
+    <!-- Hubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -416,24 +34,22 @@
         <section class="hero" style="border-top: none;">
             <h1>Merancang Jaringan Modern yang Aman & Stabil.</h1>
             <p>Selamat datang di portofolio saya. Saya mahasiswa Teknik Informatika (konsentrasi IoT & Networking) 
-                yang berfokus pada perancangan infrastruktur jaringan, administrasi sistem Linux, dasar arsitektur cloud (AWS), serta pengembangan sistem terintegrasi. </p>
+                yang berfokus pada perancangan infrastruktur jaringan, administrasi sistem Linux, dasar arsitektur cloud (AWS), serta pengembangan sistem terintegrasi.</p>
             <div class="btn-group">
                 <a href="#proyek" class="btn btn-primary">Lihat Karya Saya</a>
                 <a href="#kontak" class="btn btn-secondary">Hubungi Saya</a>
             </div>
         </section>
 
-<!-- BAGIAN TENTANG GUA (PROFILE & FOTO) -->
+        <!-- BAGIAN TENTANG SAYA (PROFILE & FOTO) -->
         <section id="tentang">
             <h3 class="section-title">Tentang Saya</h3>
 
             <div class="about-grid">
-                <!-- Area Foto Profil -->
                 <div class="about-photo-wrapper">
                     <img src="foto Profile.jpeg" alt="foto-profil" class="about-photo">
                 </div>
 
-                <!-- Area Cerita Profil -->
                 <div class="about-text">
                     <p>
                         Hallo, Saya Ananda Junior Satrio Utomo. Saya berusia 20 tahun dan memiliki hobi untuk
@@ -441,7 +57,6 @@
                         Bina Sarana Global. Fokus studi saya berpusat pada Internet of Things and Networking.
                     </p>
 
-                <!-- Statistik Singkat (Opsional, bisa diubah atau dihapus) -->
                     <div class="about-stats">
                         <div class="stat-item">
                             <h4>1</h4>
@@ -466,11 +81,8 @@
             <p class="section-subtitle">Beberapa hasil karya dan studi kasus terbaik yang pernah saya kerjakan.</p>
 
             <div class="projects-grid">
-                <!-- Kartu Proyek 1 -->
                 <article class="project-card">
-                    <div class="project-img">
-                        [Thumbnail Proyek 1]
-                    </div>
+                    <div class="project-img">[Thumbnail Proyek 1]</div>
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">HTML/CSS</span>
@@ -482,11 +94,8 @@
                     </div>
                 </article>
 
-                <!-- Kartu Proyek 2 -->
                 <article class="project-card">
-                    <div class="project-img">
-                        [Thumbnail Proyek 2]
-                    </div>
+                    <div class="project-img">[Thumbnail Proyek 2]</div>
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">UI/UX Design</span>
@@ -498,11 +107,8 @@
                     </div>
                 </article>
 
-                <!-- Kartu Proyek 3 -->
                 <article class="project-card">
-                    <div class="project-img">
-                        [Thumbnail Proyek 3]
-                    </div>
+                    <div class="project-img">[Thumbnail Proyek 3]</div>
                     <div class="project-content">
                         <div class="project-tags">
                             <span class="tag">Web App</span>
@@ -519,7 +125,7 @@
         <!-- BAGIAN KEAHLIAN -->
         <section id="keahlian">
             <h2 class="section-title">Keahlian & Tools</h2>
-            <p class="section-subtitle">Teknologi dan perangkat lunak yang biasa gua gunakan sehari-hari.</p>
+            <p class="section-subtitle">Teknologi dan perangkat lunak yang biasa saya gunakan sehari-hari.</p>
 
             <div class="skills-list">
                 <div class="skill-item">HTML5 & CSS3</div>
@@ -539,7 +145,7 @@
                 <a href="mailto:emailkamu@gmail.com" class="btn btn-primary">Kirim Email Sekarang</a>
                 
                 <div class="social-links">
-                    <a href="https://github.com" target="_blank">GitHub</a>
+                    <a href="https://github.com/anandajuniorsatrioutomo" target="_blank">GitHub</a>
                     <a href="https://linkedin.com" target="_blank">LinkedIn</a>
                     <a href="https://instagram.com" target="_blank">Instagram</a>
                 </div>
@@ -549,9 +155,11 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Nama Kamu. Dibuat dengan kode sendiri.</p>
+            <p>&copy; <span id="year">2026</span> Ananda Junior Satrio Utomo. Dibuat dengan kode sendiri.</p>
         </div>
     </footer>
 
+    <!-- Hubungkan ke file JavaScript -->
+    <script src="script.js"></script>
 </body>
 </html>
